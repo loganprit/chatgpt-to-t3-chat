@@ -4,9 +4,16 @@ on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
 
+# A newer push supersedes a review still running, so runs never overlap or post stale comments.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   review:
     runs-on: ubuntu-latest
+    # A review normally takes a few minutes; this stops a stuck run long before GitHub's 6-hour default.
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: read
