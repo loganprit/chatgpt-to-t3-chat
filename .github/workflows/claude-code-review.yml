@@ -25,6 +25,7 @@ jobs:
           prompt: >-
             /code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}
             Review every new push: treat step 1's "Claude has already commented" condition as true only if an earlier
-            Claude comment names commit ${{ github.event.pull_request.head.sha }}. End a summary comment with
-            "Reviewed commit: ${{ github.event.pull_request.head.sha }}". Don't repeat issues an earlier Claude comment raised.
+            Claude comment names commit ${{ github.event.pull_request.head.sha }}. Whether or not you find issues, finish by
+            posting a summary comment with `gh pr comment` that ends with "Reviewed commit: ${{ github.event.pull_request.head.sha }}".
+            Don't repeat issues an earlier Claude comment raised.
           claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
