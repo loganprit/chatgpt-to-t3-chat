@@ -12,6 +12,8 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
+    # A review normally takes a few minutes; this stops a stuck run long before GitHub's 6-hour default.
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: read
